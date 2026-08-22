@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Material interno de planejamento, nao publicar
+# Contem salarios, perfis DISC nominais e projecoes nao auditadas
+planejamento/

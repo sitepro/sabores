@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 import logo from '@/assets/logo.png';
 
 const Navbar = () => {
@@ -16,13 +17,14 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const menuItems = [
+  const menuItems: { label: string; href?: string; to?: string }[] = [
     { label: 'Início', href: '#inicio' },
     { label: 'Drinks Autorais', href: '#drinks' },
     { label: 'Eventos', href: '#eventos' },
     { label: 'Cardápio', href: '#cardapio' },
     { label: 'Nossa História', href: '#historia' },
     { label: 'Contato', href: '#contato' },
+    { label: 'Investidores', to: '/investors' },
   ];
 
   const scrollToSection = (href: string) => {
@@ -53,19 +55,32 @@ const Navbar = () => {
 
             {/* Desktop Menu */}
             <div className="hidden lg:flex items-center space-x-8">
-              {menuItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                  className="text-cream hover:text-primary transition-colors duration-300 font-medium relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-primary after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {menuItems.map((item) => {
+                const linkClass =
+                  'text-cream hover:text-primary transition-colors duration-300 font-medium relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-primary after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100';
+
+                if (item.to) {
+                  return (
+                    <Link key={item.to} to={item.to} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.href!);
+                    }}
+                    className={linkClass}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </div>
 
             {/* CTA Button Desktop */}
@@ -95,22 +110,42 @@ const Navbar = () => {
         }`}
       >
         <div className="flex flex-col items-center justify-center h-full space-y-8">
-          {menuItems.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(item.href);
-              }}
-              className="text-2xl text-cream hover:text-primary transition-colors duration-300 font-heading"
-              style={{
-                animation: isMobileMenuOpen ? `fade-in 0.5s ease-out ${index * 0.1}s both` : 'none',
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
+          {menuItems.map((item, index) => {
+            const mobileClass =
+              'text-2xl text-cream hover:text-primary transition-colors duration-300 font-heading';
+            const style = {
+              animation: isMobileMenuOpen ? `fade-in 0.5s ease-out ${index * 0.1}s both` : 'none',
+            };
+
+            if (item.to) {
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={mobileClass}
+                  style={style}
+                >
+                  {item.label}
+                </Link>
+              );
+            }
+
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href!);
+                }}
+                className={mobileClass}
+                style={style}
+              >
+                {item.label}
+              </a>
+            );
+          })}
           <Button 
             variant="default"
             className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-lg font-semibold shadow-[var(--shadow-gold)] mt-4"

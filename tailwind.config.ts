@@ -14,6 +14,18 @@ export default {
     },
     extend: {
       colors: {
+        /* Cores de marca Sabores do Mundo, definidas em src/index.css */
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          light: "hsl(var(--gold-light))",
+          dark: "hsl(var(--gold-dark))",
+        },
+        dark: "hsl(var(--dark))",
+        cream: "hsl(var(--cream))",
+        burgundy: "hsl(var(--burgundy))",
+        forest: "hsl(var(--forest))",
+        terracotta: "hsl(var(--terracotta))",
+
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
